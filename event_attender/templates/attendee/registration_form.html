@@ -1,0 +1,129 @@
+ {% extends 'attendee/base.html' %}
+ {% block body %}
+  
+
+  <div class="container py-4">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item"><a href="events.html">Events</a></li>
+        <li class="breadcrumb-item"><a href="event_detail.html">Django Developer Summit</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Checkout</li>
+      </ol>
+    </nav>
+
+    <div class="row g-4 justify-content-center">
+      <!-- Checkout Form -->
+      <div class="col-lg-7">
+        <div class="card shadow-sm border-0 mb-4">
+          <div class="card-header bg-dark text-white p-3">
+            <h5 class="mb-0 fw-bold"><i class="bi bi-ticket-perforated me-2 text-warning"></i>Attendee Information</h5>
+          </div>
+          <div class="card-body p-4">
+            <!-- Django: <form method="post"> {% csrf_token %} -->
+            <form action="my_registrations.html">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">First Name <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" value="Rahul" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Last Name <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" value="Sharma" required>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-bold">Email for E-Ticket Delivery <span class="text-danger">*</span></label>
+                <input type="email" class="form-control" value="rahul.sharma@example.com" required>
+                <div class="form-text">Your QR-coded pass will be delivered here instantly.</div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label fw-bold">Mobile Phone <span class="text-danger">*</span></label>
+                <input type="tel" class="form-control" value="+91 98765 12345" required>
+              </div>
+
+              <h6 class="fw-bold mb-3 border-bottom pb-2">Select Payment Method (Simulation)</h6>
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="paymentMethod" id="payUPI" checked>
+                <label class="form-check-label fw-semibold" for="payUPI">
+                  <i class="bi bi-qr-code-scan me-1 text-primary"></i> UPI (Google Pay, PhonePe, Paytm)
+                </label>
+              </div>
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="paymentMethod" id="payCard">
+                <label class="form-check-label fw-semibold" for="payCard">
+                  <i class="bi bi-credit-card me-1 text-success"></i> Credit / Debit Card
+                </label>
+              </div>
+              <div class="form-check mb-4">
+                <input class="form-check-input" type="radio" name="paymentMethod" id="payNet">
+                <label class="form-check-label fw-semibold" for="payNet">
+                  <i class="bi bi-bank me-1 text-warning"></i> Net Banking
+                </label>
+              </div>
+
+              <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" id="termsCheck" required checked>
+                <label class="form-check-label small" for="termsCheck">
+                  I agree to the EventHub terms of service, attendee code of conduct, and refund policy.
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-eh-primary btn-lg w-100 fw-bold">
+                <i class="bi bi-check2-circle me-1"></i> Complete Booking (₹2,998)
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ticket Summary Card -->
+      <div class="col-lg-5">
+        <div class="card shadow-sm border-0 sticky-top" style="top: 90px;">
+          <div class="card-header bg-warning text-dark py-3">
+            <h6 class="fw-bold mb-0"><i class="bi bi-receipt me-2"></i>Order Summary</h6>
+          </div>
+          <div class="card-body p-4">
+            <h5 class="fw-bold mb-1">Django Developer Summit 2026</h5>
+            <p class="text-muted small mb-3"><i class="bi bi-calendar3 me-1"></i>Nov 20, 2026 | Grand Convention Center</p>
+            
+            <div class="d-flex justify-content-between align-items-center py-2 border-top">
+              <span>Ticket Type</span>
+              <span class="badge bg-primary">Standard Pass</span>
+            </div>
+            
+            <div class="d-flex justify-content-between align-items-center py-2 border-top">
+              <span>Price per Ticket</span>
+              <span>₹1,499</span>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center py-2 border-top">
+              <span>Ticket Quantity</span>
+              <div class="qty-selector d-flex align-items-center gap-2">
+                <button class="btn btn-sm btn-outline-secondary btn-qty">-</button>
+                <span class="fw-bold px-2">2</span>
+                <button class="btn btn-sm btn-outline-secondary btn-qty">+</button>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center py-2 border-top">
+              <span>Platform Convenience Fee</span>
+              <span class="text-success">FREE</span>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center py-3 border-top border-2">
+              <strong class="fs-5">Total Amount</strong>
+              <strong class="fs-4 text-warning">₹2,998</strong>
+            </div>
+
+            <div class="alert alert-warning-subtle small mb-0 mt-2">
+              <i class="bi bi-info-circle me-1"></i> Tickets are refundable up to 48 hours prior to start.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

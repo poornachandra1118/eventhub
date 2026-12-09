@@ -1,0 +1,91 @@
+{% extends 'attendee/base.html' %}
+ {% block body %}
+  
+
+
+  <div class="container py-4">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item"><a href="venues.html">Venues</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Grand Convention Center</li>
+      </ol>
+    </nav>
+
+    <!-- Venue Hero Card -->
+    <div class="card shadow-sm border-0 mb-4 overflow-hidden">
+      <div class="row g-0">
+        <div class="col-lg-7">
+          <img src="https://picsum.photos/seed/venue1/1000/600" class="img-fluid w-100 h-100" style="object-fit: cover; min-height: 350px;" alt="Venue Banner">
+        </div>
+        <div class="col-lg-5 p-4 d-flex flex-column justify-content-between">
+          <div>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-dark fs-6"><i class="bi bi-geo-alt me-1"></i> Bangalore</span>
+              <span class="badge bg-warning text-dark fs-6"><i class="bi bi-star-fill text-dark me-1"></i> 4.9 (42 Reviews)</span>
+            </div>
+            <h2 class="fw-bold mb-2">Grand Convention Center</h2>
+            <p class="text-muted mb-3"><i class="bi bi-pin-map-fill text-danger me-1"></i>Electronic City Phase 1, Bangalore, Karnataka 560100</p>
+            
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <div class="p-2 border rounded text-center">
+                  <div class="small text-muted">Max Capacity</div>
+                  <strong class="text-dark">2,500 Persons</strong>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-2 border rounded text-center">
+                  <div class="small text-muted">Parking Lots</div>
+                  <strong class="text-dark">800 Cars</strong>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-secondary small">
+              Features 3 grand halls, 6 corporate breakout seminar rooms, professional broadcast studio lighting, and high-density gigabit WiFi coverage.
+            </p>
+          </div>
+          <div>
+            <a href="event_form.html" class="btn btn-eh-primary w-100"><i class="bi bi-calendar-plus me-1"></i> Book Event at this Venue</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upcoming Events at this Venue -->
+    <h4 class="fw-bold mb-3"><i class="bi bi-calendar-event text-warning me-2"></i>Upcoming Events at this Venue</h4>
+    <div class="row g-4 mb-4">
+      <div class="col-md-6">
+        <div class="card shadow-sm border-0 event-card">
+          <div class="card-body">
+            <span class="category-pill cat-technology mb-2 d-inline-block">Technology</span>
+            <h5 class="fw-bold mb-1"><a href="event_detail.html" class="text-dark text-decoration-none">Django Developer Summit 2026</a></h5>
+            <div class="event-date mb-2"><i class="bi bi-calendar3 me-1"></i> Nov 20, 2026 | 09:00 AM</div>
+            <p class="text-muted small mb-3">India's largest conference on Python web development, microservices, and async architecture.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold text-warning fs-5">₹1,499</span>
+              <a href="{% url 'Event_details' %}" class="btn btn-eh-primary btn-sm">View Event</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card shadow-sm border-0 event-card">
+          <div class="card-body">
+            <span class="category-pill cat-business mb-2 d-inline-block">Business</span>
+            <h5 class="fw-bold mb-1"><a href="event_detail.html" class="text-dark text-decoration-none">Startup Pitch Night Season 8</a></h5>
+            <div class="event-date mb-2"><i class="bi bi-calendar3 me-1"></i> Dec 05, 2026 | 06:00 PM</div>
+            <p class="text-muted small mb-3">Watch 20 curated early-stage founders pitch to top VCs and angel networks.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold text-success fs-5">Free Entry</span>
+              <a href="event_detail.html" class="btn btn-eh-primary btn-sm">View Event</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% endblock %}

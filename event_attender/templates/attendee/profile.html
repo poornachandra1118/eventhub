@@ -1,0 +1,101 @@
+ {% extends 'attendee/base.html' %}
+ {% block body %}
+  
+
+  <div class="container py-4">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Profile</li>
+      </ol>
+    </nav>
+
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="card shadow-sm border-0 text-center p-4">
+          <img src="{{profile_info.Profile_image.url}}" class="rounded-circle border border-4 border-warning shadow mb-3 mx-auto" style="width: 140px; height: 140px; object-fit: cover;" alt="Avatar">
+          <h4 class="fw-bold mb-1">{{profile_info.Full_name}}</h4>
+          <p class="text-muted small mb-2"><i class="bi bi-geo-alt me-1"></i>{{profile_info.City}}</p>
+          <div><span class="badge bg-warning text-dark px-3 py-2"><i class="bi bi-star-fill me-1"></i> Verified Attendee</span></div>
+          
+          <hr class="my-4">
+
+          <div class="text-start small">
+            <p class="mb-2"><strong>Email:</strong> {{profile_info.Email}}</p>
+            <p class="mb-2"><strong>Phone:</strong> {{profile_info.Mobile}}</p>
+            <p class="mb-2"><strong>Registered Events:</strong> 
+              {% if profile_info.Prefered_Event_category %}
+                {% for x in profile_info.Prefered_Event_category.all %}
+                  {{x.Category_name}},
+                {% endfor %}
+              {% endif %}
+            </p>
+            <p class="mb-0"><strong>Member Since:</strong> {{profile_info.created_at}}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="card shadow-sm border-0 mb-4">
+          <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0"><i class="bi bi-person-gear text-warning me-2"></i>Edit Profile Details</h5>
+          </div>
+          <div class="card-body p-4">
+            <form method='post' >
+              {% csrf_token %}
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Full Name</label>
+                  <input type="text" value="{{profile_info.Full_name}}" class="form-control" value="Rahul Sharma">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">profile</label>
+                  <input type="file" class="form-control" value="Bangalore">
+                  <small>{{profile_info.Profile_image.url}} </small>
+                </div>
+              </div>
+              <div class="row g-3 mb-3">
+                
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">City Location</label>
+                  <input type="text" value="{{profile_info.City}}"  class="form-control" value="Bangalore">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Mobile</label>
+                  <input type="text" value="{{profile_info.Mobile}}"  class="form-control" value="Rahul Sharma">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-bold">Bio</label>
+                <textarea value="{{profile_info.Bio}}"  class="form-control" rows="3">Full-stack web developer and tech enthusiast. Always excited about Python conferences, AI summits, and open-air live music festivals.</textarea>
+              </div>
+                <div class="row g-3 mb-3">
+                
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Username</label>
+                  <input value="{{profile_info.Profile_user}}"  type="text" class="form-control" value="Bangalore">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">password</label>
+                  <input value="{{profile_info.Profile_password}}"  type="text" class="form-control" value="Rahul Sharma">
+                </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-bold">Preferred Event Categories (Cookie / Session Demo)</label>
+                <div class="d-flex flex-wrap gap-2">
+                   {% if profile_info.Prefered_Event_category %}
+                {% for x in profile_info.Prefered_Event_category.all %}
+                  <span class="badge bg-success px-3 py-2">{{x.Category_name}}</span>
+                {% endfor %}
+              {% endif %}
+                  
+                </div>
+              </div>
+              <button type="submit" class="btn btn-eh-primary px-4"><i class="bi bi-save me-1"></i> Save Preferences</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ {% endblock %}

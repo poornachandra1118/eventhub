@@ -1,0 +1,217 @@
+ {% extends 'attendee/base.html' %}
+ {% block body %}
+  
+
+  <!-- Banner Image -->
+  <!-- Django: {{ event.banner_image.url }} -->
+  <div class="position-relative">
+    <img src="https://picsum.photos/seed/detail-banner/1200/400" class="w-100" style="height:350px;object-fit:cover;" alt="Event Banner">
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(33,33,33,.7),transparent);"></div>
+  </div>
+
+  <div class="container py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item"><a href="events.html">Events</a></li>
+        <li class="breadcrumb-item active">Django Developer Conference 2026</li>
+      </ol>
+    </nav>
+
+    <!-- Title & Meta -->
+  
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+      <h2 class="fw-bold mb-0">Django Developer Conference 2026</h2>
+      <span class="category-pill cat-technology">Technology</span>
+      <span class="badge badge-upcoming">Upcoming</span>
+    </div>
+    <p class="text-muted">Organized by <a href="profile.html">TechEvents India</a></p>
+    
+    <!-- Info Cards -->
+    <div class="row g-3 mb-5">
+      <div class="col-6 col-md-3">
+        <div class="info-card">
+          <div class="info-icon"><i class="bi bi-calendar-event"></i></div>
+          <div class="info-label">Date & Time</div>
+          <div class="info-value">Mar 15, 2027</div>
+          <small class="text-muted">9:00 AM – 6:00 PM</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="info-card">
+          <div class="info-icon"><i class="bi bi-geo-alt"></i></div>
+          <div class="info-label">Venue</div>
+          <div class="info-value">Tech Convention Center</div>
+          <small class="text-muted">Bangalore, Karnataka</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="info-card">
+          <div class="info-icon"><i class="bi bi-tag"></i></div>
+          <div class="info-label">Price</div>
+          <div class="info-value">₹2,500</div>
+          <small class="text-muted">per ticket</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="info-card">
+          <div class="info-icon"><i class="bi bi-people"></i></div>
+          <div class="info-label">Available Seats</div>
+          <div class="info-value">142 / 500</div>
+          <small class="text-muted">left</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Countdown -->
+    <div class="text-center mb-5">
+      <h5 class="fw-bold mb-3">Event Starts In</h5>
+      <div data-countdown="2027-03-15T09:00:00"></div>
+    </div>
+
+    <div class="row g-5">
+      <!-- Left Column -->
+      <div class="col-lg-8">
+        <!-- Description -->
+        <h4 class="fw-bold mb-3">About This Event</h4>
+    
+        <p>Join us for the most anticipated Django conference of the year! Django Developer Conference 2026 brings together over 500 developers, industry experts, and Django core contributors for a full day of talks, workshops, and networking opportunities. Whether you're a beginner or an experienced Django developer, there's something for everyone.</p>
+        <p>The conference features 20+ technical sessions covering topics like Django REST Framework best practices, deployment strategies with Docker and Kubernetes, real-time applications with Django Channels, and the latest features in Django 5.x. Attendees will also get access to hands-on workshops, career networking sessions, and a hackathon in the evening.</p>
+
+        <!-- Venue Details -->
+        <h4 class="fw-bold mb-3 mt-5">Venue Details</h4>
+        <p><strong>Tech Convention Center</strong><br>
+        123 MG Road, Indiranagar, Bangalore, Karnataka 560038</p>
+        <div class="map-placeholder mb-4">
+          <i class="bi bi-geo-alt-fill me-2"></i> Map will be displayed here
+          <!-- Django: Embed Google Maps or Leaflet.js here -->
+        </div>
+
+        <!-- Organizer -->
+        <h4 class="fw-bold mb-3">Organizer</h4>
+        <div class="card border-0 shadow-sm p-3 d-flex flex-row align-items-center gap-3 mb-5">
+          <img src="https://picsum.photos/seed/orglogo/80/80" class="rounded-circle" alt="Organizer" width="64" height="64">
+          <div>
+            <h6 class="mb-0">TechEvents India</h6>
+            <small class="text-muted">Premium event organizer since 2018</small><br>
+            <a href="#">www.techevents.in</a>
+          </div>
+        </div>
+
+        <!-- Reviews -->
+        <h4 class="fw-bold mb-3">Reviews</h4>
+      
+        <div class="card testimonial-card mb-3">
+          <div class="d-flex justify-content-between">
+            <strong>Amit Kumar</strong>
+            <div class="stars-display">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            </div>
+          </div>
+          <p class="mt-2 mb-0">Absolutely fantastic conference! The Django Channels workshop was mind-blowing. Will definitely attend next year.</p>
+          <small class="text-muted">Feb 20, 2026</small>
+        </div>
+        <div class="card testimonial-card mb-3">
+          <div class="d-flex justify-content-between">
+            <strong>Neha Verma</strong>
+            <div class="stars-display">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+            </div>
+          </div>
+          <p class="mt-2 mb-0">Great event, amazing speakers. The only downside was the parking situation, but the content was top-notch.</p>
+          <small class="text-muted">Feb 18, 2026</small>
+        </div>
+        <div class="card testimonial-card mb-3">
+          <div class="d-flex justify-content-between">
+            <strong>Sanjay Patel</strong>
+            <div class="stars-display">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+            </div>
+          </div>
+          <p class="mt-2 mb-0">Learned so much about Django REST Framework. The networking lunch was a great idea. Highly recommend!</p>
+          <small class="text-muted">Feb 15, 2026</small>
+        </div>
+       
+
+        <!-- Write a Review -->
+        <h5 class="fw-bold mt-4 mb-3">Write a Review</h5>
+       
+        <form class="needs-validation" novalidate>
+         
+          <div class="mb-3">
+            <label class="form-label">Your Rating</label>
+            <div class="star-rating">
+              <input type="radio" id="star5" name="rating" value="5"><label for="star5"><i class="bi bi-star-fill"></i></label>
+              <input type="radio" id="star4" name="rating" value="4"><label for="star4"><i class="bi bi-star-fill"></i></label>
+              <input type="radio" id="star3" name="rating" value="3"><label for="star3"><i class="bi bi-star-fill"></i></label>
+              <input type="radio" id="star2" name="rating" value="2"><label for="star2"><i class="bi bi-star-fill"></i></label>
+              <input type="radio" id="star1" name="rating" value="1"><label for="star1"><i class="bi bi-star-fill"></i></label>
+            </div>
+            <span id="ratingValue" class="ms-2 text-muted"></span>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Comment</label>
+            <textarea class="form-control" rows="3" placeholder="Share your experience..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-eh-primary">Submit Review</button>
+        </form>
+       
+        <p class="text-muted">Please <a href="login.html">login</a> to write a review.</p>
+       
+      </div>
+
+      <!-- Right Column -->
+      <div style='z-index :1' class="col-lg-4">
+        <!-- Register CTA -->
+        <div class="card border-0 shadow-sm p-4 text-center mb-4 sticky-top" style="top:80px;">
+          <h5 class="fw-bold">Register for this Event</h5>
+          <div class="my-3">
+            <div class="cal-date mx-auto mb-3">
+              <div class="cal-month">MAR</div>
+              <div class="cal-day">15</div>
+            </div>
+            <h3 class="fw-bold" style="color:var(--eh-primary);">₹2,500</h3>
+            <small class="text-muted">per ticket</small>
+          </div>
+          <a href="{% url 'Register_form' %}" class="btn btn-eh-primary btn-lg w-100 mb-2"><i class="bi bi-ticket-perforated"></i> Register Now</a>
+          <small class="text-muted">Only 142 seats remaining!</small>
+        
+
+        <!-- Related Events -->
+        <h5 class="fw-bold mb-3">Related Events</h5>
+        <div class="card event-card mb-3">
+          <div class="card-img-wrapper">
+            <img src="https://picsum.photos/seed/rel1/400/200" class="card-img-top" alt="Related Event">
+          </div>
+          <div class="card-body">
+            <h6>AI & Machine Learning Workshop</h6>
+            <p class="event-date mb-1"><i class="bi bi-calendar3"></i> Apr 10, 2027</p>
+            <a href="event_detail.html" class="btn btn-eh-outline btn-sm">View</a>
+          </div>
+        </div>
+        <div class="card event-card mb-3">
+          <div class="card-img-wrapper">
+            <img src="https://picsum.photos/seed/rel2/400/200" class="card-img-top" alt="Related Event">
+          </div>
+          <div class="card-body">
+            <h6>Startup Pitch Night</h6>
+            <p class="event-date mb-1"><i class="bi bi-calendar3"></i> May 5, 2027</p>
+            <a href="event_detail.html" class="btn btn-eh-outline btn-sm">View</a>
+          </div>
+        </div>
+        <div class="card event-card mb-3">
+          <div class="card-img-wrapper">
+            <img src="https://picsum.photos/seed/rel3/400/200" class="card-img-top" alt="Related Event">
+          </div>
+          <div class="card-body">
+            <h6>Python Bootcamp 2027</h6>
+            <p class="event-date mb-1"><i class="bi bi-calendar3"></i> Jun 1, 2027</p>
+            <a href="event_detail.html" class="btn btn-eh-outline btn-sm">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ {% endblock %}
+  

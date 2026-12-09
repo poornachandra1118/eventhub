@@ -1,0 +1,121 @@
+ {% extends 'attendee/base.html' %}
+ {% block body %}
+  
+
+  <div class="container py-4">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Venues</li>
+      </ol>
+    </nav>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="fw-bold mb-1"><i class="bi bi-geo-alt-fill text-warning me-2"></i>Event Venues</h2>
+        <p class="text-muted mb-0">Explore premier conference centers, auditoriums, and open-air spaces</p>
+      </div>
+     
+      <a href="#addVenueModal" data-bs-toggle="modal" class="btn btn-eh-primary"><i class="bi bi-plus-circle me-1"></i> Add New Venue</a>
+      
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="input-group">
+              <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+              <input type="text" class="form-control" placeholder="Search by venue name or landmark...">
+              <button class="btn btn-eh-primary">Search</button>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <select class="form-select">
+              <option selected>All Cities</option>
+              <option>Bangalore</option>
+              <option>Mumbai</option>
+              <option>Hyderabad</option>
+              <option>Delhi NCR</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <select class="form-select">
+              <option selected>Capacity: Any</option>
+              <option>100 - 500 guests</option>
+              <option>500 - 2,000 guests</option>
+              <option>2,000+ guests</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Venues Grid -->
+    <div class="row g-4">
+      <!-- Venue 1 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card h-100 shadow-sm border-0 event-card">
+          <div class="card-img-wrapper" style="height: 220px; overflow: hidden;">
+            <img src="https://picsum.photos/seed/venue1/500/350" class="card-img-top h-100 w-100" style="object-fit: cover;" alt="Grand Convention Center">
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="badge bg-dark"><i class="bi bi-geo-alt me-1"></i> Bangalore</span>
+              <span class="badge bg-warning text-dark"><i class="bi bi-people-fill me-1"></i> 2,500 Cap</span>
+            </div>
+            <h5 class="fw-bold mb-1"><a href="venue_detail.html" class="text-dark text-decoration-none">Grand Convention Center</a></h5>
+            <p class="text-muted small mb-2"><i class="bi bi-pin-map me-1"></i>Electronic City Phase 1, Bangalore</p>
+            <p class="card-text text-secondary small">State-of-the-art auditorium equipped with 4K projection, Dolby surround acoustics, and fiber internet.</p>
+          </div>
+          <div class="card-footer bg-white border-0 pt-0">
+            <a href="{% url 'Venue_details' %}" class="btn btn-eh-outline w-100">View Venue &amp; Events</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Venue 2 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card h-100 shadow-sm border-0 event-card">
+          <div class="card-img-wrapper" style="height: 220px; overflow: hidden;">
+            <img src="https://picsum.photos/seed/venue2/500/350" class="card-img-top h-100 w-100" style="object-fit: cover;" alt="Skyline Amphitheatre">
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="badge bg-dark"><i class="bi bi-geo-alt me-1"></i> Mumbai</span>
+              <span class="badge bg-warning text-dark"><i class="bi bi-people-fill me-1"></i> 5,000 Cap</span>
+            </div>
+            <h5 class="fw-bold mb-1"><a href="venue_detail.html" class="text-dark text-decoration-none">Skyline Open-Air Amphitheatre</a></h5>
+            <p class="text-muted small mb-2"><i class="bi bi-pin-map me-1"></i>Bandra Reclamation, Mumbai</p>
+            <p class="card-text text-secondary small">Iconic waterfront venue ideal for grand musical concerts, festivals, and cultural performances under the stars.</p>
+          </div>
+          <div class="card-footer bg-white border-0 pt-0">
+            <a href="venue_detail.html" class="btn btn-eh-outline w-100">View Venue &amp; Events</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Venue 3 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card h-100 shadow-sm border-0 event-card">
+          <div class="card-img-wrapper" style="height: 220px; overflow: hidden;">
+            <img src="https://picsum.photos/seed/venue3/500/350" class="card-img-top h-100 w-100" style="object-fit: cover;" alt="Innovation Hub Hall">
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="badge bg-dark"><i class="bi bi-geo-alt me-1"></i> Hyderabad</span>
+              <span class="badge bg-warning text-dark"><i class="bi bi-people-fill me-1"></i> 800 Cap</span>
+            </div>
+            <h5 class="fw-bold mb-1"><a href="venue_detail.html" class="text-dark text-decoration-none">Innovation Hub Expo Hall</a></h5>
+            <p class="text-muted small mb-2"><i class="bi bi-pin-map me-1"></i>HITEC City, Hyderabad</p>
+            <p class="card-text text-secondary small">High-tech modular expo spaces with breakout rooms, catering services, and hackathon infrastructure.</p>
+          </div>
+          <div class="card-footer bg-white border-0 pt-0">
+            <a href="venue_detail.html" class="btn btn-eh-outline w-100">View Venue &amp; Events</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ {% endblock %}
