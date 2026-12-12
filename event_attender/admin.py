@@ -12,3 +12,6 @@ admin.site.register(EventOrganizer)
 admin.site.register(EventReviews)
 admin.site.register(MyRegistrations)
 admin.site.register(Application_reviews)
+
+admin.site.register(Venues)
+admin.site.register(Venue_reviews)

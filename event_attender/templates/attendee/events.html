@@ -88,153 +88,31 @@
    
     <div class="row g-4" id="eventsContainer">
 
+      {% for x in All_events %}
       <div class="col-md-6 col-lg-3 event-card-col mb-4">
         <div class="card event-card h-100">
           <div class="card-img-wrapper">
-            <img src="https://picsum.photos/seed/ev1/400/250" class="card-img-top" alt="Django Developer Conference">
-            <span class="category-pill cat-technology position-absolute top-0 end-0 m-2">Technology</span>
+            <img src="{{x.Event_thumnail.url}}" class="card-img-top" alt="Django Developer Conference">
+            <span class="category-pill cat-technology position-absolute top-0 end-0 m-2">{{x.Event_category}}</span>
           </div>
           <div class="card-body d-flex flex-column">
-            <h6 class="card-title">Django Developer Conference 2026</h6>
-            <p class="event-date mb-1"><i class="bi bi-calendar3"></i> Mar 15, 2027 · 9:00 AM</p>
-            <p class="event-venue mb-2"><i class="bi bi-geo-alt"></i> Tech Convention Center, Bangalore</p>
+            <h6 class="card-title">{{x.Event_title}}</h6>
+            <p class="event-date mb-1"><i class="bi bi-calendar3"></i> {{x.Event_start_date_time|date:'I M Y'}}, {{x.Event_start_date_time|time:'h:m'}}</p>
+            <p class="event-venue mb-2"><i class="bi bi-geo-alt"></i> {{x.Event_address}}</p>
             <div class="mt-auto d-flex justify-content-between align-items-center">
-              <span class="event-price">₹2,500</span>
-              <a href="{% url 'Event_details' %}" class="btn btn-eh-primary btn-sm">View Details</a>
+              <span class="event-price">₹{{x.Event_entrance_price}}</span>
+              <a href="{% url 'Event_details' x.Event_id %}" class="btn btn-eh-primary btn-sm">View Details</a>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="col-md-6 col-lg-3 event-card-col mb-4">
-        <div class="card event-card h-100">
-          <div class="card-img-wrapper">
-            <img src="https://picsum.photos/seed/ev2/400/250" class="card-img-top" alt="Summer Music Festival">
-            <span class="category-pill cat-music position-absolute top-0 end-0 m-2">Music</span>
-          </div>
-          <div class="card-body d-flex flex-column">
-            <h6 class="card-title">Summer Music Festival</h6>
-            <p class="event-date mb-1"><i class="bi bi-calendar3"></i> Apr 20, 2027 · 5:00 PM</p>
-            <p class="event-venue mb-2"><i class="bi bi-geo-alt"></i> Marine Drive Amphitheatre, Mumbai</p>
-            <div class="mt-auto d-flex justify-content-between align-items-center">
-              <span class="event-price">₹1,800</span>
-              <a href="event_detail.html" class="btn btn-eh-primary btn-sm">View Details</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 event-card-col mb-4">
-        <div class="card event-card h-100">
-          <div class="card-img-wrapper">
-            <img src="https://picsum.photos/seed/ev3/400/250" class="card-img-top" alt="AI Workshop">
-            <span class="category-pill cat-technology position-absolute top-0 end-0 m-2">Technology</span>
-          </div>
-          <div class="card-body d-flex flex-column">
-            <h6 class="card-title">AI & Machine Learning Workshop</h6>
-            <p class="event-date mb-1"><i class="bi bi-calendar3"></i> Apr 10, 2027 · 10:00 AM</p>
-            <p class="event-venue mb-2"><i class="bi bi-geo-alt"></i> IISc Campus, Bangalore</p>
-            <div class="mt-auto d-flex justify-content-between align-items-center">
-              <span class="event-price">₹1,500</span>
-              <a href="event_detail.html" class="btn btn-eh-primary btn-sm">View Details</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 event-card-col mb-4">
-        <div class="card event-card h-100">
-          <div class="card-img-wrapper">
-            <img src="https://picsum.photos/seed/ev4/400/250" class="card-img-top" alt="Food Truck Rally">
-            <span class="category-pill cat-food position-absolute top-0 end-0 m-2">Food</span>
-          </div>
-          <div class="card-body d-flex flex-column">
-            <h6 class="card-title">Food Truck Rally</h6>
-            <p class="event-date mb-1"><i class="bi bi-calendar3"></i> May 1, 2027 · 11:00 AM</p>
-            <p class="event-venue mb-2"><i class="bi bi-geo-alt"></i> Cubbon Park, Bangalore</p>
-            <div class="mt-auto d-flex justify-content-between align-items-center">
-              <span class="event-price">₹500</span>
-              <a href="event_detail.html" class="btn btn-eh-primary btn-sm">View Details</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 event-card-col mb-4">
-        <div class="card event-card h-100">
-          <div class="card-img-wrapper">
-            <img src="https://picsum.photos/seed/ev5/400/250" class="card-img-top" alt="Startup Pitch Night">
-            <span class="category-pill cat-business position-absolute top-0 end-0 m-2">Business</span>
-          </div>
-          <div class="card-body d-flex flex-column">
-            <h6 class="card-title">Startup Pitch Night</h6>
-            <p class="event-date mb-1"><i class="bi bi-calendar3"></i> May 5, 2027 · 6:30 PM</p>
-            <p class="event-venue mb-2"><i class="bi bi-geo-alt"></i> WeWork BKC, Mumbai</p>
-            <div class="mt-auto d-flex justify-content-between align-items-center">
-              <span class="event-price">Free</span>
-              <a href="event_detail.html" class="btn btn-eh-primary btn-sm">View Details</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 event-card-col mb-4">
-        <div class="card event-card h-100">
-          <div class="card-img-wrapper">
-            <img src="https://picsum.photos/seed/ev6/400/250" class="card-img-top" alt="Photography Exhibition">
-            <span class="category-pill cat-art position-absolute top-0 end-0 m-2">Art</span>
-          </div>
-          <div class="card-body d-flex flex-column">
-            <h6 class="card-title">Photography Exhibition</h6>
-            <p class="event-date mb-1"><i class="bi bi-calendar3"></i> May 12, 2027 · 10:00 AM</p>
-            <p class="event-venue mb-2"><i class="bi bi-geo-alt"></i> National Gallery, Delhi</p>
-            <div class="mt-auto d-flex justify-content-between align-items-center">
-              <span class="event-price">₹300</span>
-              <a href="event_detail.html" class="btn btn-eh-primary btn-sm">View Details</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 event-card-col mb-4">
-        <div class="card event-card h-100">
-          <div class="card-img-wrapper">
-            <img src="https://picsum.photos/seed/ev7/400/250" class="card-img-top" alt="Marathon 2026">
-            <span class="category-pill cat-sports position-absolute top-0 end-0 m-2">Sports</span>
-          </div>
-          <div class="card-body d-flex flex-column">
-            <h6 class="card-title">Marathon 2026</h6>
-            <p class="event-date mb-1"><i class="bi bi-calendar3"></i> Jun 15, 2027 · 5:30 AM</p>
-            <p class="event-venue mb-2"><i class="bi bi-geo-alt"></i> Necklace Road, Hyderabad</p>
-            <div class="mt-auto d-flex justify-content-between align-items-center">
-              <span class="event-price">₹800</span>
-              <a href="event_detail.html" class="btn btn-eh-primary btn-sm">View Details</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3 event-card-col mb-4">
-        <div class="card event-card h-100">
-          <div class="card-img-wrapper">
-            <img src="https://picsum.photos/seed/ev8/400/250" class="card-img-top" alt="Jazz Night">
-            <span class="category-pill cat-music position-absolute top-0 end-0 m-2">Music</span>
-          </div>
-          <div class="card-body d-flex flex-column">
-            <h6 class="card-title">Jazz Night</h6>
-            <p class="event-date mb-1"><i class="bi bi-calendar3"></i> Mar 28, 2027 · 7:00 PM</p>
-            <p class="event-venue mb-2"><i class="bi bi-geo-alt"></i> Blue Frog, Mumbai</p>
-            <div class="mt-auto d-flex justify-content-between align-items-center">
-              <span class="event-price">₹1,200</span>
-              <a href="event_detail.html" class="btn btn-eh-primary btn-sm">View Details</a>
-            </div>
-          </div>
-        </div>
-      </div>
+        {% endfor %}
+     
 
     </div>
     
-
+{% comment %} 
     <!-- Pagination -->
     <nav class="mt-4">
       <ul class="pagination justify-content-center">
@@ -244,7 +122,7 @@
         <li class="page-item"><a class="page-link" href="#">3</a></li>
         <li class="page-item"><a class="page-link" href="#">Next</a></li>
       </ul>
-    </nav>
+    </nav> {% endcomment %}
    
   </div>
  {% endblock %}

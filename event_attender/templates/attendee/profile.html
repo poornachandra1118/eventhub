@@ -41,16 +41,16 @@
             <h5 class="fw-bold mb-0"><i class="bi bi-person-gear text-warning me-2"></i>Edit Profile Details</h5>
           </div>
           <div class="card-body p-4">
-            <form method='post' >
+            <form method='post' enctype='multipart/form-data' >
               {% csrf_token %}
               <div class="row g-3 mb-3">
                 <div class="col-md-6">
                   <label class="form-label fw-bold">Full Name</label>
-                  <input type="text" value="{{profile_info.Full_name}}" class="form-control" value="Rahul Sharma">
+                  <input name='fullname'  type="text" value="{{profile_info.Full_name}}" class="form-control" >
                 </div>
                 <div class="col-md-6">
                   <label class="form-label fw-bold">profile</label>
-                  <input type="file" class="form-control" value="Bangalore">
+                  <input name='profile' type="file" class="form-control" value="Bangalore">
                   <small>{{profile_info.Profile_image.url}} </small>
                 </div>
               </div>
@@ -58,26 +58,26 @@
                 
                 <div class="col-md-6">
                   <label class="form-label fw-bold">City Location</label>
-                  <input type="text" value="{{profile_info.City}}"  class="form-control" value="Bangalore">
+                  <input type="text" name='city' value="{{profile_info.City}}"  class="form-control" >
                 </div>
                 <div class="col-md-6">
                   <label class="form-label fw-bold">Mobile</label>
-                  <input type="text" value="{{profile_info.Mobile}}"  class="form-control" value="Rahul Sharma">
+                  <input name='mobile' type="text" value="{{profile_info.Mobile}}"  class="form-control">
                 </div>
               </div>
               <div class="mb-3">
                 <label class="form-label fw-bold">Bio</label>
-                <textarea value="{{profile_info.Bio}}"  class="form-control" rows="3">Full-stack web developer and tech enthusiast. Always excited about Python conferences, AI summits, and open-air live music festivals.</textarea>
+                <textarea name='bio'  class="form-control" rows="3">{{profile_info.Bio}}</textarea>
               </div>
                 <div class="row g-3 mb-3">
                 
                 <div class="col-md-6">
                   <label class="form-label fw-bold">Username</label>
-                  <input value="{{profile_info.Profile_user}}"  type="text" class="form-control" value="Bangalore">
+                  <input name='username' value="{{profile_info.Profile_user}}"  type="text" class="form-control" >
                 </div>
                 <div class="col-md-6">
                   <label class="form-label fw-bold">password</label>
-                  <input value="{{profile_info.Profile_password}}"  type="text" class="form-control" value="Rahul Sharma">
+                  <input name='password' value="{{profile_info.Profile_password}}"  type="text" class="form-control">
                 </div>
 
               <div class="mb-3">
@@ -91,7 +91,7 @@
                   
                 </div>
               </div>
-              <button type="submit" class="btn btn-eh-primary px-4"><i class="bi bi-save me-1"></i> Save Preferences</button>
+              <button type="submit" class="btn btn-eh-primary px-4"><i class="bi bi-save me-1"></i> Save</button>
             </form>
           </div>
         </div>

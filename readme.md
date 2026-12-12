@@ -203,3 +203,18 @@ Superuser created successfully.
 
 username:eventhub
 password:1234
+
+
+Venues:
+-----
+Venueid          uuid/string
+Venueat|name of a venue          string
+Venue_image      Image
+Address          String
+Venue_banner     Image
+Max_capacity     Int
+Venue_info       Text
+parking_slots    Int
+Venue_status     Boolean
+created_at       datetime
+updated_at       datetime

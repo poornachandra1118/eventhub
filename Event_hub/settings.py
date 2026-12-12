@@ -129,6 +129,23 @@ MEDIA_URL='media/'
 MEDIA_ROOT=os.path.join(BASE_DIR/'media')
 
 
+MAILERS={
+    "default":{
+        'BACKEND':"django.core.mail.backends.smtp.EmailBackend",
+        "OPTIONS":{
+            "host":'smtp.gmail.com',
+            "port":587,
+            "username":'poornanit417@gmail.com',
+            "password":'pfpa eysx rabl vpxo',
+            'use_tls':True  #transport Layer Security
+        }
+    }
+}
+
+DEFAULT_FROM_EMAIL='poornanit417@gmail.com'
+
+
+
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field

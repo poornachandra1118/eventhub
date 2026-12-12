@@ -98,12 +98,9 @@
         <p>Explore events by your interest</p>
       </div>
       <div class="row g-4">
-        <div class="col-6 col-md-4 col-lg-2 reveal"><div class="category-card"><div class="cat-icon">🎵</div><h5>Music</h5><p class="event-count">85 Events</p></div></div>
-        <div class="col-6 col-md-4 col-lg-2 reveal"><div class="category-card"><div class="cat-icon">💻</div><h5>Technology</h5><p class="event-count">120 Events</p></div></div>
-        <div class="col-6 col-md-4 col-lg-2 reveal"><div class="category-card"><div class="cat-icon">⚽</div><h5>Sports</h5><p class="event-count">65 Events</p></div></div>
-        <div class="col-6 col-md-4 col-lg-2 reveal"><div class="category-card"><div class="cat-icon">🎨</div><h5>Art</h5><p class="event-count">45 Events</p></div></div>
-        <div class="col-6 col-md-4 col-lg-2 reveal"><div class="category-card"><div class="cat-icon">🍕</div><h5>Food</h5><p class="event-count">95 Events</p></div></div>
-        <div class="col-6 col-md-4 col-lg-2 reveal"><div class="category-card"><div class="cat-icon">💼</div><h5>Business</h5><p class="event-count">110 Events</p></div></div>
+        {% for x in All_events%}
+        <div class="col-6 col-md-4 col-lg-2 reveal"><div class="category-card"><div class="cat-icon"><img class='rounded rounded-5' width='50px' height='50px' src="{{x.Category_image.url}}" /></div><h5>{{x.Category_name}}</h5><p class="event-count">{{x.Total_event}} Events</p></div></div>
+        {% endfor %}
       </div>
     </div>
   </section>
