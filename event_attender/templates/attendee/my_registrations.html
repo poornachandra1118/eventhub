@@ -44,62 +44,42 @@
       <div class="tab-pane fade show active" id="upcoming">
         <div class="row g-4">
           <!-- Ticket 1 -->
+           {% if my_events %}
+           {% for x in my_events %}
           <div class="col-md-6">
             <div class="card shadow-sm border-0 border-start border-4 border-warning h-100">
               <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-start mb-2">
-                  <span class="badge badge-confirmed">Confirmed</span>
-                  <span class="text-muted small">Pass ID: #EH-88912</span>
+                  <span class="badge badge-confirmed">{{x.Ticket_status}}</span>
+                  <span class="text-muted small">Pass ID: {{x.Ticket_Sno}}</span>
                 </div>
-                <h5 class="fw-bold mb-1"><a href="event_detail.html" class="text-dark text-decoration-none">Django Developer Summit 2026</a></h5>
-                <p class="text-muted small mb-3"><i class="bi bi-geo-alt me-1"></i>Grand Convention Center, Bangalore</p>
+                <h5 class="fw-bold mb-1"><a href="event_detail.html" class="text-dark text-decoration-none">{{x.Event_id.Event_title}}</a></h5>
+                <p class="text-muted small mb-3"><i class="bi bi-geo-alt me-1"></i>{{x.Event_id.Venue_at.Venue_at}}, {{x.Event_id.Venue_at.Venue_at}}</p>
                 <div class="row g-2 mb-3 bg-light p-3 rounded">
                   <div class="col-6">
                     <small class="text-muted d-block">Date &amp; Time</small>
-                    <strong>Nov 20, 2026 (09:00 AM)</strong>
+                    <strong>{{x.Event_id.Event_start_date_time}}</strong>
                   </div>
                   <div class="col-6">
                     <small class="text-muted d-block">Tickets</small>
-                    <strong>2 Standard Passes</strong>
+                    <strong>{{x.No_of_tickets}} {{x.Ticket_type}} Passes</strong>
                   </div>
                 </div>
                 <div class="d-flex gap-2">
                   <button class="btn btn-sm btn-outline-dark" onclick="alert('Downloading PDF Ticket...');"><i class="bi bi-file-earmark-pdf me-1"></i> E-Ticket PDF</button>
-                  <a href="review_form.html" class="btn btn-sm btn-outline-warning"><i class="bi bi-star me-1"></i> Review</a>
+                  <a href="{% url 'Event_details' x.Event_id.Event_id %}#review" class="btn btn-sm btn-outline-warning"><i class="bi bi-star me-1"></i> Review</a>
                   <button class="btn btn-sm btn-outline-danger ms-auto" onclick="return confirm('Cancel this registration?');"><i class="bi bi-x-circle"></i> Cancel</button>
                 </div>
               </div>
             </div>
           </div>
+          {% endfor %}
+          {% else %}
+          <h3 class='text-center text-danger'>No Active Registration</h3>
+          {% endif %}
 
           <!-- Ticket 2 -->
-          <div class="col-md-6">
-            <div class="card shadow-sm border-0 border-start border-4 border-warning h-100">
-              <div class="card-body p-4">
-                <div class="d-flex justify-content-between align-items-start mb-2">
-                  <span class="badge badge-confirmed">Confirmed</span>
-                  <span class="text-muted small">Pass ID: #EH-88913</span>
-                </div>
-                <h5 class="fw-bold mb-1"><a href="event_detail.html" class="text-dark text-decoration-none">Summer Music &amp; Food Festival</a></h5>
-                <p class="text-muted small mb-3"><i class="bi bi-geo-alt me-1"></i>Skyline Amphitheatre, Mumbai</p>
-                <div class="row g-2 mb-3 bg-light p-3 rounded">
-                  <div class="col-6">
-                    <small class="text-muted d-block">Date &amp; Time</small>
-                    <strong>Dec 12, 2026 (04:00 PM)</strong>
-                  </div>
-                  <div class="col-6">
-                    <small class="text-muted d-block">Tickets</small>
-                    <strong>1 VIP Pass</strong>
-                  </div>
-                </div>
-                <div class="d-flex gap-2">
-                  <button class="btn btn-sm btn-outline-dark" onclick="alert('Downloading PDF Ticket...');"><i class="bi bi-file-earmark-pdf me-1"></i> E-Ticket PDF</button>
-                  <a href="review_form.html" class="btn btn-sm btn-outline-warning"><i class="bi bi-star me-1"></i> Review</a>
-                  <button class="btn btn-sm btn-outline-danger ms-auto" onclick="return confirm('Cancel this registration?');"><i class="bi bi-x-circle"></i> Cancel</button>
-                </div>
-              </div>
-            </div>
-          </div>
+          
         </div>
       </div>
 

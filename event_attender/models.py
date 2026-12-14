@@ -92,7 +92,7 @@ class MyRegistrations(models.Model):
     Registration_id           =models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     Attendee_id               =models.ForeignKey(Profile,on_delete=models.CASCADE,related_name='attendee')
     Event_id                  =models.ForeignKey(Events,on_delete=models.CASCADE)
-    
+    Ticket_Sno                =models.IntegerField(default=0,null=True,blank=True)
     First_name                =models.CharField(max_length=50,null=False,blank=False)
     Last_name                 =models.CharField(max_length=50,null=False,blank=False)
     Mobile                    =models.CharField(max_length=10,null=False,blank=False)

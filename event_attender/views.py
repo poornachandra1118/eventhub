@@ -64,7 +64,17 @@ def All_events(req):
 
 
 def My_registrations(req):
-    return render(req,'attendee/my_registrations.html')
+    if req.session.get('p_id')!=None:
+        profile_info=Profile.objects.get(Profile_id=req.session.get('p_id'))
+        my_reg=MyRegistrations.objects.filter(Attendee_id=req.session.get('p_id')).exists()
+        my_events=None
+        if my_reg:
+            my_events=MyRegistrations.objects.filter(Attendee_id=req.session.get('p_id'),Ticket_status='Present')
+        
+        context={
+                    'my_events':my_events
+            }
+        return render(req,'attendee/my_registrations.html',context)
 
 def Profile_page(req):
     if req.session.get('p_id')!=None:
@@ -111,7 +121,7 @@ from django.http import HttpResponse
 def Event_details(req,pk):
     if req.session.get('p_id')!=None:
         event_exists=Events.objects.filter(Event_id=pk).exists()
-        event_rev=EventReviews.objects.all()
+        event_rev=EventReviews.objects.filter(Event_id=pk)
         if req.method=='POST':
             eventid=req.POST.get('eventid')
             rating=req.POST.get('rating')
@@ -136,10 +146,10 @@ def Event_details(req,pk):
             return  HttpResponse('Invalid Event Details!')
 
 from django.http import HttpResponse
-from django.core.mail import send_mail
+
+
 quantity=1
 ticket_type='Silver'
-from Event_hub import settings
 
 
 def Register_form(req,pk):
@@ -190,21 +200,9 @@ def Register_form(req,pk):
                 Total_price=Total_price,
                 Ticket_type=register_tk_type
             ).save()
-        #     message="""
-        #     Ticket Id          :{Registration_id}
-        #     Ticket holder name :{firstname}
-        #     Ticket Price       : {tk_price}
-        #     Ticket Quantity    :{No_of_tk}
-        #     Total Price        :{Total_price}
+       
             
-        #     """
-            
-        #     send_mail(
-        #     "Event Registration Info",
-        #     message',
-        #     settings.DEFAULT_FROM_EMAIL,
-        #     [email],
-        # )
+       
         print('velue :',quantity)
         context={
                     'event':event,

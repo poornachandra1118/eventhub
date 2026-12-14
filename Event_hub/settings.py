@@ -36,7 +36,9 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
-    'django.contrib.staticfiles','event_attender','event_organizer',
+    'django.contrib.staticfiles',
+    'event_attender.apps.EventAttenderConfig',
+    'event_organizer',
    
     
 ]
