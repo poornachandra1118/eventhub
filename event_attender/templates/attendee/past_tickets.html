@@ -1,0 +1,31 @@
+
+        {% if my_events %}
+       <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th class="ps-4">Event</th>
+                  <th>Date</th>
+                  <th>Venue</th>
+                  <th>Tickets</th>
+                  <th>Status</th>
+                  <th class="text-end pe-4">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for x in my_events %}
+                <tr>
+                  <td class="ps-4 fw-semibold">{{x.Event_id.Event_title}}</td>
+                  <td>{{x.Event_id.Event_start_date_time}}</td>
+                  <td>{{x.Event_id.Event_address}}</td>
+                  <td>{{x.No_of_tickets}} Pass</td>
+                  <td><span class="badge bg-secondary">Attended</span></td>
+                 <td> <a href="{% url 'Event_details' x.Event_id.Event_id %}#review" class="btn btn-sm btn-outline-warning"><i class="bi bi-star me-1"></i> Review</a></td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+       {% else %}
+          <h3 class='text-center text-danger'>No Past Registrations</h3>
+          {% endif %}

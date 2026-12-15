@@ -22,13 +22,19 @@ def my_registration_post_save(sender,instance,created,**kwarg):
         total_tk_count=instance.No_of_tickets
         total_tk_price=instance.Total_price
         
-        event=Events.objects.get(Event_id=event_id.Event_id)
-        event.Event_total_registers=int(Events.objects.get(Event_id=event_id.Event_id).Event_total_registers)+1
-        event.save()
+        # event=Events.objects.get(Event_id=event_id.Event_id)
+        # event.Event_total_registers=int(Events.objects.get(Event_id=event_id.Event_id).Event_total_registers)+1
+        # event.save()
         
-        tk=MyRegistrations.objects.get(Registration_id=reg_id)
-        tk.Ticket_Sno=Events.objects.get(Event_id=event_id.Event_id).Event_total_registers
-        tk.save()
+        event_id.Event_total_registers+=1
+        event_id.save(update_fields=['Event_total_registers'])
+        
+        # tk=MyRegistrations.objects.get(Registration_id=reg_id)
+        # tk.Ticket_Sno=Events.objects.get(Event_id=event_id.Event_id).Event_total_registers
+        # tk.save()
+        instance.Ticket_Sno=event_id.Event_total_registers
+        instance.save(update_fields=['Ticket_Sno'])
+        
         message=f"""
                     Booking Info
         Ticket Info             type :{tk_type}

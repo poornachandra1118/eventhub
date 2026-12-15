@@ -71,6 +71,31 @@ def My_registrations(req):
         if my_reg:
             my_events=MyRegistrations.objects.filter(Attendee_id=req.session.get('p_id'),Ticket_status='Present')
         
+        if req.method=='GET' and 'upcoming' in req.GET:
+            my_events=MyRegistrations.objects.filter(Attendee_id=req.session.get('p_id'),Ticket_status='Present')
+            context={
+                                'my_events':my_events
+                        }
+            return render(req,'attendee/active_tickets.html',context)
+        if req.method=='GET' and 'past' in req.GET:
+            my_events=MyRegistrations.objects.filter(Attendee_id=req.session.get('p_id'),Ticket_status='Past')
+            context={
+                                'my_events':my_events
+                        }
+            return render(req,'attendee/past_tickets.html',context)
+        if req.method=='GET' and 'cancel' in req.GET:
+            my_events=MyRegistrations.objects.filter(Attendee_id=req.session.get('p_id'),Ticket_status='Cancel')
+            context={
+                                'my_events':my_events
+                        }
+            return render(req,'attendee/cancelled_tickets.html',context)
+        
+        if req.method=='POST' and 'cancel' in req.POST:
+            
+            reg_info=MyRegistrations.objects.get(Registration_id=req.POST.get('reg_id'))
+            reg_info.Ticket_status='Cancel'
+            reg_info.save()
+            return redirect('My_registrations')
         context={
                     'my_events':my_events
             }
@@ -211,3 +236,14 @@ def Register_form(req,pk):
             }
         return render(req,'attendee/registration_form.html',context)
 
+
+
+
+def ticket_download(req,pk):
+    if req.session.get('p_id')!=None:
+       
+        my_ticket=MyRegistrations.objects.get(Registration_id=pk)
+        context={
+                    'my_ticket':my_ticket
+            }
+        return render(req,'attendee/tk_download.html',context)
