@@ -4,7 +4,7 @@ from django.shortcuts import render,redirect
 
 from .models import *
 from django.contrib import messages
-
+from django.utils import timezone
 def Attendee_login(req):
     if req.method=='POST':
         username=req.POST.get('username')
@@ -46,19 +46,103 @@ def Attendee_registration(req):
 
 def Index_page(req):
     if req.session.get('p_id')!=None:
-        All_events=EventCategories.objects.all()
+        current_date_time=timezone.localtime(timezone.now())
+        All_events=Events.objects.filter(Event_end_date_time__gte=current_date_time)
+        All_event_cat=EventCategories.objects.all()
         context={
-            'All_events':All_events
+            'All_events':All_events,
+            'All_event_cat':All_event_cat
         }
         return render(req,'attendee/index.html',context)
     else:
         return redirect('Attendee_login')
 
+
+
 def All_events(req):
     if req.session.get('p_id')!=None:
-        All_events=Events.objects.all()
+        current_date_time=timezone.localtime(timezone.now())
+        All_events=Events.objects.filter(Event_end_date_time__gte=current_date_time)
+        
+        overlap_event=Events.objects.filter(Event_start_date_time__lte=current_date_time)
+        for x in overlap_event:
+            x.Event_status=False
+            x.save()
+            my_reg_status=MyRegistrations.objects.filter(Event_id_id=x.Event_id,Ticket_status='Present').exists()
+            if my_reg_status:
+                reg=MyRegistrations.objects.get(Event_id_id=x.Event_id,Ticket_status='Present')
+                reg.Ticket_status='Past'
+                reg.save()
+        # if req.method=='GET' and 'search' in req.GET:
+        #     search_value      =req.GET.get('search') 
+            
+        #     if search_value:
+        #         All_events=All_events.filter(
+        #             Event_title__icontains=search_value
+        #         )
+        #         print('search')
+        #     context={
+        #                         'All_events':All_events
+        #                 }
+        #     return render(req,'attendee/event_filter.html',context)
+        # if req.method=='GET' and 'category' in req.GET:
+        #     category      =req.GET.get('category') 
+            
+        #     if category:
+        #         All_events=All_events.filter(
+        #             Event_category_id=category
+        #         )
+        #         print('category')
+        #     context={
+        #                         'All_events':All_events
+        #                 }
+        #     return render(req,'attendee/event_filter.html',context)
+        if req.method=='GET' and 'filter' in req.GET:
+            category      =req.GET.get('category') 
+            search_value      =req.GET.get('search') 
+            sort_by_price= req.GET.get('price')    
+            event_date=req.GET.get('date') 
+            price_range=req.GET.get('price_range')        
+            if category:
+                All_events=All_events.filter(
+                    Event_category_id=category
+                )
+                print('category')
+            if search_value:
+                All_events=All_events.filter(
+                    Event_title__icontains=search_value
+                )
+            if sort_by_price:
+                if str(sort_by_price) == 'low_high':
+                    All_events=All_events.order_by('Event_entrance_price')
+                elif str(sort_by_price) == 'high_low':
+                    All_events=All_events.order_by('-Event_entrance_price')
+            if event_date:
+                All_events=All_events.filter(
+                                    Event_start_date_time__date=event_date
+                                )
+            if price_range:
+                if str(price_range)=='low':
+                    All_events=All_events.filter(
+                                                        Event_entrance_price__lte=500
+                                                    )
+                elif str(price_range)=='mid':
+                    All_events=All_events.filter(
+                                Event_entrance_price__gt=500,Event_entrance_price__lte=2000
+                        )
+                elif str(price_range)=='high':
+                    All_events=All_events.filter(
+                            Event_entrance_price__gt=2000
+                        )
+
+            context={
+                                'All_events':All_events
+                        }
+            return render(req,'attendee/event_filter.html',context)
+        event_category=EventCategories.objects.all()
         context={
-                'All_events':All_events
+                'All_events':All_events,
+                'event_category':event_category,
         }
         return render(req,'attendee/events.html',context)
 
@@ -226,8 +310,7 @@ def Register_form(req,pk):
                 Ticket_type=register_tk_type
             ).save()
        
-            
-       
+
         print('velue :',quantity)
         context={
                     'event':event,

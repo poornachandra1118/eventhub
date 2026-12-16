@@ -67,7 +67,7 @@
     <!-- Countdown -->
     <div class="text-center mb-5">
       <h5 class="fw-bold mb-3">Event Starts In</h5>
-      <div data-countdown="2027-03-15T09:00:00"></div>
+      <div data-countdown="{{event_details.Event_start_date_time|date:"Y-m-d\TH:i:s"}}"></div>
     </div>
 
     <div class="row g-5">
@@ -164,10 +164,10 @@
           <h5 class="fw-bold">Register for this Event</h5>
           <div class="my-3">
             <div class="cal-date mx-auto mb-3">
-              <div class="cal-month">MAR</div>
-              <div class="cal-day">15</div>
+              <div class="cal-month">{{event_details.Event_start_date_time|date:"M"}}</div>
+              <div class="cal-day">{{event_details.Event_start_date_time|date:"d"}}</div>
             </div>
-            <h3 class="fw-bold" style="color:var(--eh-primary);">₹2,500</h3>
+            <h3 class="fw-bold" style="color:var(--eh-primary);">₹{{event_details.Event_entrance_price}}</h3>
             <small class="text-muted">per ticket</small>
           </div>
           <a href="{% url 'Register_form' event_details.Event_id %}" class="btn btn-eh-primary btn-lg w-100 mb-2"><i class="bi bi-ticket-perforated"></i> Register Now</a>
