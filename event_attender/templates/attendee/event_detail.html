@@ -58,7 +58,7 @@
         <div class="info-card">
           <div class="info-icon"><i class="bi bi-people"></i></div>
           <div class="info-label">Available Seats</div>
-          <div class="info-value"> {{event_details.Event_available_seats}} / {{event_details.Event_available_seats}}</div>
+          <div class="info-value"> {{total_reg}} / {{event_details.Event_available_seats}}</div>
           <small class="text-muted">left</small>
         </div>
       </div>
@@ -176,36 +176,19 @@
 
         <!-- Related Events -->
         <h5 class="fw-bold mb-3">Related Events</h5>
+        {% for x in final_related_events%}
         <div class="card event-card mb-3">
           <div class="card-img-wrapper">
-            <img src="https://picsum.photos/seed/rel1/400/200" class="card-img-top" alt="Related Event">
+            <img src="{{x.Event_thumnail.url}}" class="card-img-top" alt="Related Event">
           </div>
           <div class="card-body">
-            <h6>AI & Machine Learning Workshop</h6>
-            <p class="event-date mb-1"><i class="bi bi-calendar3"></i> Apr 10, 2027</p>
-            <a href="event_detail.html" class="btn btn-eh-outline btn-sm">View</a>
+            <h6>{{x.Event_title}}</h6>
+            <p class="event-date mb-1"><i class="bi bi-calendar3"></i> {{x.Event_start_date_time|date:"M d Y"}}</p>
+            <a href="{% url 'Event_details' x.Event_id %}" class="btn btn-eh-outline btn-sm">View</a>
           </div>
         </div>
-        <div class="card event-card mb-3">
-          <div class="card-img-wrapper">
-            <img src="https://picsum.photos/seed/rel2/400/200" class="card-img-top" alt="Related Event">
-          </div>
-          <div class="card-body">
-            <h6>Startup Pitch Night</h6>
-            <p class="event-date mb-1"><i class="bi bi-calendar3"></i> May 5, 2027</p>
-            <a href="event_detail.html" class="btn btn-eh-outline btn-sm">View</a>
-          </div>
-        </div>
-        <div class="card event-card mb-3">
-          <div class="card-img-wrapper">
-            <img src="https://picsum.photos/seed/rel3/400/200" class="card-img-top" alt="Related Event">
-          </div>
-          <div class="card-body">
-            <h6>Python Bootcamp 2027</h6>
-            <p class="event-date mb-1"><i class="bi bi-calendar3"></i> Jun 1, 2027</p>
-            <a href="event_detail.html" class="btn btn-eh-outline btn-sm">View</a>
-          </div>
-        </div>
+        {% endfor %}
+       
       </div>
     </div>
   </div>

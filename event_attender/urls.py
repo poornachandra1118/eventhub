@@ -15,6 +15,7 @@ urlpatterns = [
     path('Event_details/<str:pk>',Event_details,name='Event_details'),
     
     path('Register_form/<str:pk>',Register_form,name='Register_form'),
-    path('ticket_download/<str:pk>',ticket_download,name='ticket_download')
+    path('ticket_download/<str:pk>',ticket_download,name='ticket_download'),
+    path('attendee_logout',attendee_logout,name='attendee_logout')
 ]
 

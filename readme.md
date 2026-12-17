@@ -218,3 +218,67 @@ parking_slots    Int
 Venue_status     Boolean
 created_at       datetime
 updated_at       datetime
+
+
+
+
+
+
+
+
+
+Application overview:
+--------------------
+EVENT HUB:
+---------
+Three Panels:
+-----------
+Admin           :Django Admin 
+Organizer       :Organizer application
+Attendee        :Attendee  application
+
+Admin :
+------
+  |-------->Registration and login for organizers and attendee
+  |-------->Add the Event Categories 
+  |-------->Provide the venue for conducting the events
+  |-------->Able to see all the events |live |expire
+  |-------->Able to see|modify the Organizer and attendee informations
+
+Organizer:
+---------
+  |-------->See all the events in EventHub
+  |-------->Organizer also also able to book a tickets for an events
+  |-------->Able to add the events at a perticular venues.
+  |-------->organizer an able to see their events and reviews of an each events 
+  |-------->Organizer having their dashboard there able to see the revenue of the past events 
+
+Attendee:
+---------
+  |-------->Able to see the all events in a home page and also events page
+  |-------->see the reviews and able to book a ticket for a selected events
+  |-------->able to get a mails and also download a ticket of my registration tickets.
+  |--------->see the present,past and cancel tickets also.
+
+
+technologies and core concepts:
+-------------------------------
+Html,css,js,python (3.12.x) and django  (6.1.x)
+
+=>htmx 
+=>singnals
+=>middlewares 
+=>smtp mails 
+
+
+
+pythonanywhere.com:
+------------------
+=>inbuild db for an free access 
+->doesn't support the free smtp mails 
+
+static files and media files
+
+30 days free access 
+
+
