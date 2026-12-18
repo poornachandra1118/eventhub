@@ -282,3 +282,52 @@ static files and media files
 30 days free access 
 
 
+
+git :project 
+-------------
+create an account in git 
+=>cick on the profile 
+=>click on repositors
+=>create a new repositor
+=>once created it will give some steps we can also follow that ,run step 
+by step process into your project cmd|terminal
+
+
+=>git init
+=>git add .
+=>git commit -m "project 1"
+=>git push origin "your repositor origin link"
+
+if we need to change the branch we can also change the branch 
+by default it is a master.
+
+Django settings:
+----------------
+DEBUG = False
+
+ALLOWED_HOSTS = ['*']  
+      or 
+ALLOWED_HOSTS =['127.0.0.1','localhost','username.pythonanywhere.com']
+
+CSRF_TRUSTED_ORIGINS=['https://username.pythonanywhere.com']
+
+STATIC_URL = '/static/'
+
+STATICFILES_DIRS=[
+    BASE_DIR/'static_files'
+]
+
+STATIC_ROOT=BASE_DIR/'staticfiles'
+
+
+
+MEDIA_URL='/media/'
+MEDIA_ROOT=BASE_DIR/'media'
+
+remove the smtp mail options 
+and also add the fail_silently=True :when the send_mail() will fails  it dosn't return |raise any errors .
+
+change the default url connection or configur with the generics .
+
+
+

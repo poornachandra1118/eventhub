@@ -21,7 +21,7 @@ from Event_hub import settings
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('attendee/',include('event_attender.urls')),
+    path('',include('event_attender.urls')),
     
 ]+static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)
 

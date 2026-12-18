@@ -23,9 +23,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure--lm&u#5sncqj3k5^ycmmu)m%@@k1)-2v3#spp0^l#n&kerpk*n'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS =['127.0.0.1','localhost','chandranit.pythonanywhere.com']
+
+CSRF_TRUSTED_ORIGINS=['https://chandranit.pythonanywhere.com']
 
 
 # Application definition
@@ -126,22 +128,24 @@ STATICFILES_DIRS=[
     BASE_DIR/'static_files'
 ]
 
-import os
+STATIC_ROOT=BASE_DIR/'staticfiles'
 
-MEDIA_URL='media/'
-MEDIA_ROOT=os.path.join(BASE_DIR/'media')
+
+
+MEDIA_URL='/media/'
+MEDIA_ROOT=BASE_DIR/'media'
 
 
 MAILERS={
     "default":{
-        'BACKEND':"django.core.mail.backends.smtp.EmailBackend",
-        "OPTIONS":{
-            "host":'smtp.gmail.com',
-            "port":587,
-            "username":'poornanit417@gmail.com',
-            "password":'pfpa eysx rabl vpxo',
-            'use_tls':True  #transport Layer Security
-        }
+        'BACKEND':"django.core.mail.backends.console.EmailBackend",
+        # "OPTIONS":{
+        #     "host":'smtp.gmail.com',
+        #     "port":587,
+        #     "username":'poornanit417@gmail.com',
+        #     "password":'pfpa eysx rabl vpxo',
+        #     'use_tls':True  #transport Layer Security
+        # }
     }
 }
 
